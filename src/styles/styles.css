@@ -1,0 +1,289 @@
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../assets/font/Montserrat-Bold.ttf');
+  }
+
+  body, .weather-app {
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(180deg, #0F0C29, #302B63, #24243E);
+    color: #fff;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  .weather-app {
+    max-width: 1280px;
+    width: 100%;
+    background: #100E1D;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  .weather-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .main-top-row {
+     display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+  
+  .theme-toggle
+  {
+    border: inherit;
+    border-radius: 5%;
+  }
+  
+  .search-input {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: none;
+    background: #1E213A;
+    color: #fff;
+    font-size: 1.05rem;
+    outline: none;
+  }
+  
+  .search-btn {
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: none;
+    background: #6C63FF;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .search-btn:hover {
+    background: #867dff;
+  }
+
+  .unit-toggle {
+    display: flex;
+    gap: 8px;
+    
+  }
+  .unit-toggle button {
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    background: #1E213A;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .unit-toggle button.active {
+    background: #6C63FF;
+  }
+
+  .cw-details {
+     flex: 0 0 300px;
+    min-width: 280px;
+    max-width: 340px;
+  }
+  .cw-temp {
+    font-size: 4rem;
+    font-weight: 700;
+  }
+  .cw-time {
+    color: #A09FB1;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .cw-city {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  .cw-desc, .cw-meta {
+    color: #A09FB1;
+    font-size: 0.95rem;
+  }
+  
+  .hourly-forecast {
+     flex: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .hourly-item {
+    min-width: 80px;
+    height: 100%;
+    padding: 1%;
+    background: #1E213A;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .hourly-time {
+    color: #A09FB1;
+    font-size: 0.9rem;
+  }
+  .hourly-temp {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  /* Pronóstico 5 días */
+  .daily-forecast-col {
+    flex: 2 1 0;
+    min-width: 0;
+  }
+  .daily-forecast {
+    background: none;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .daily-item {
+    background: #1E213A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    padding: 2%;
+    border-radius: 16px;
+    gap: 8px;
+  }
+  
+  .daily-temp-min, .daily-temp-max {
+    font-size: 1.1rem;
+    font-weight: 600;
+    width: 48px;
+    text-align: center;
+    color: #A09FB1;
+  }
+  
+  .daily-bar {
+    flex: 2;
+    margin: 0 8px;
+    height: 6px;     
+    width: 50px;      /* más grande */
+    background: #2E335A;
+    border-radius: 9px;
+    overflow: hidden;
+    position: relative;
+    min-width: 50px;       /* más ancho */
+    max-width: 220px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .daily-bar-fill {
+    height: 100%;
+    background: #6C63FF;
+    border-radius: 9px;
+    position: absolute;
+    left: 0;
+    transition: margin-left 0.3s;
+  }
+  
+  /* Otras ciudades */
+  .other-cities-col {
+    flex: 1 1 320px;
+    min-width: 280px;
+    max-width: 340px;
+  }
+  
+  .other-cities {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+  }
+  .other-city-card {
+    background: #1E213A;
+    border-radius: 16px;
+    padding: 16px;
+    min-width: 160px;
+  }
+  .other-city-card .city-name {
+    font-weight: 600;
+  }
+  .other-city-card .city-country,
+  .other-city-card .city-desc {
+    color: #A09FB1;
+    font-size: 0.9rem;
+  }
+  .other-city-card .city-temp {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  
+  /* cambio de tema*/
+
+  body:has(.weather-app.light),
+  body.light-theme {
+    background: linear-gradient(180deg, #E8EAF6, #F5F6FA, #E8EAF6);
+  }
+  
+  .weather-app.light {
+    background: #F5F6FA;
+    color: #1E1E2F;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+  .weather-app.light .cw-details,
+  .weather-app.light .hourly-forecast,
+  .weather-app.light .hourly-item,
+  .weather-app.light .daily-item,
+  .weather-app.light .daily-forecast,
+  .weather-app.light .other-city-card {
+    background: #fff;
+    color: #1E1E2F;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .weather-app.light .search-input {
+    background: #E9ECF5;
+    color: #1E1E2F;
+  }
+  .weather-app.light .search-btn,
+  .weather-app.light .unit-toggle button.active {
+    background: #6C63FF;
+    color: #fff;
+  }
+  
+  @media (max-width: 900px) {
+    .weather-app {
+      padding: 16px 4px;
+    }
+    .other-cities {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+  
+  .main-bottom-row {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
